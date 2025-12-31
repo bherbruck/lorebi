@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "ai-elements": {
+      "type": "http",
+      "url": "https://registry.ai-sdk.dev/api/mcp"
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "shadcn@latest",
+        "mcp"
+      ]
+    }
+  }
+}

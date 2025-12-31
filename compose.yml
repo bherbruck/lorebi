@@ -1,0 +1,6 @@
+services:
+  lorebi:
+    build: .
+    container_name: lorebi
+    ports:
+      - 3000:3000

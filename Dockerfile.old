@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+
+# Base image
+FROM oven/bun:1 AS base
+WORKDIR /usr/src/app
+
+# Install dependencies into temp directory for caching
+FROM base AS install
+RUN mkdir -p /temp/dev
+COPY package.json bun.lock /temp/dev/
+RUN cd /temp/dev && bun install --frozen-lockfile
+
+# Copy node_modules and source code
+FROM base AS release
+COPY --from=install /temp/dev/node_modules node_modules
+COPY . .
+
+# Run as non-root user
+USER bun
+EXPOSE 3000/tcp
+
+ENV NODE_ENV=production
+ENTRYPOINT ["bun", "run", "src/index.ts"]
